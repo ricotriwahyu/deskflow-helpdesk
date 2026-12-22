@@ -7,27 +7,40 @@
 <body>
   <header><div class="wrap bar"><strong><span class="logo">D</span> Deskflow</strong><span>Service desk &nbsp; / &nbsp; Local workspace</span></div></header>
   <main class="wrap">
-    <div class="bar"><div><small>INCIDENT MANAGEMENT</small><h1>Support queue</h1></div><button class="primary" id="new">+ New ticket</button></div>
+    <div class="bar"><div><small>INCIDENT MANAGEMENT</small><h1>Support queue</h1></div><div class="tools"><button id="import">Import LinkPulse</button><input type="file" hidden id="file" accept=".json"><button id="report">Shift report</button><button class="primary" id="new">+ New ticket</button></div></div>
+    <p id="notice" role="status" hidden></p>
     <div class="metrics" id="metrics"></div>
     <section>
       <div class="bar controls"><input id="search" type="search" placeholder="Search tickets, people or assets" aria-label="Search tickets">
-        <select id="filter" aria-label="Status"><option>All tickets</option><option>Open</option><option>In progress</option><option>Resolved</option><option>Overdue</option></select>
+        <select id="filter" aria-label="Status"><option>All tickets</option><option>Open</option><option>In progress</option><option>Resolved</option><option>Overdue</option><option>Due soon</option><option>Escalated</option><option>LinkPulse</option></select>
+        <select id="sort" aria-label="Sort tickets"><option>Most urgent</option><option>Newest first</option><option>Oldest first</option></select>
         <button id="assets">Assets</button></div>
-      <div class="scroll"><table><thead><tr><th>Ticket / requester</th><th>Asset</th><th>Priority</th><th>Status</th><th>Owner</th><th>Resolution SLA</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <div class="scroll"><table><thead><tr><th>Ticket / requester</th><th>Asset</th><th>Priority</th><th>Status</th><th>Owner / tier</th><th>Resolution SLA</th></tr></thead><tbody id="rows"></tbody></table></div>
       <p class="empty" id="empty" hidden>No matching tickets. Try a different filter.</p>
     </section>
     <footer class="bar"><span id="message" role="status">Sample workspace · Stored only in this browser</span><button id="reset">Reset demo</button></footer>
   </main>
   <dialog id="ticket"><form id="editor">
     <h2 id="heading">New ticket</h2>
+    <div id="context" hidden></div>
     <label>Subject<input name="subject" required maxlength="100" pattern=".*\S.*"></label>
     <div class="pair"><label>Requester<input name="requester" required maxlength="50" pattern=".*\S.*"></label><label>Asset<select name="asset"></select></label></div>
     <div class="pair"><label>Priority<select name="priority"><option>High</option><option>Normal</option><option>Low</option></select></label><label>Owner<input name="owner" maxlength="40" placeholder="Unassigned"></label></div>
-    <label>Status<select name="state"><option>Open</option><option>In progress</option><option>Resolved</option></select></label>
+    <div class="pair"><label>Status<select name="state"><option>Open</option><option>In progress</option><option>Resolved</option></select></label>
+      <label>Support tier<select name="tier"><option value="L1">L1 · Service desk</option><option value="L2">L2 · Specialist</option></select></label></div>
+    <label>Category<select name="category"><option>Hardware</option><option>Network</option><option>Software</option><option>Access</option><option>Service outage</option><option>Other</option></select></label>
+    <div id="runbook"></div>
     <label>Work note or resolution<textarea name="note" maxlength="800" rows="3" placeholder="What happened? What did you check?"></textarea></label>
     <p id="error" role="alert"></p><div class="bar"><button type="button" data-close>Cancel</button><button class="primary">Save ticket</button></div>
     <h3>Activity</h3><ol id="history"></ol>
   </form></dialog>
+  <dialog id="preview"><h2>Review LinkPulse outages</h2><p id="origin"></p><ul id="incidents"></ul>
+    <p>New incidents enter L1 as high priority. The four-hour resolution clock starts at import.</p>
+    <div class="bar"><button data-close>Cancel</button><button id="accept" class="primary">Create tickets</button></div>
+  </dialog>
+  <dialog id="shift"><h2>Shift handover</h2><p>All tickets · current local workspace</p><div id="overview"></div><pre id="handover"></pre>
+    <div class="bar"><button data-close>Close</button><button id="download" class="primary">Download report</button></div>
+  </dialog>
   <dialog id="inventory"><h2>Asset register</h2><ul id="register"></ul>
     <form id="assetForm"><label>Asset ID<input name="code" maxlength="22" required pattern="[A-Za-z0-9_\-]+" placeholder="LT-205"></label>
     <label>Device / location<input name="description" required maxlength="70" pattern=".*\S.*"></label><p role="alert" id="assetError"></p>
