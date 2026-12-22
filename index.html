@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Deskflow | Service desk</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><div class="wrap bar"><strong><span class="logo">D</span> Deskflow</strong><span>Service desk &nbsp; / &nbsp; Local workspace</span></div></header>
+  <main class="wrap">
+    <div class="bar"><div><small>INCIDENT MANAGEMENT</small><h1>Support queue</h1></div><button class="primary" id="new">+ New ticket</button></div>
+    <div class="metrics" id="metrics"></div>
+    <section>
+      <div class="bar controls"><input id="search" type="search" placeholder="Search tickets, people or assets" aria-label="Search tickets">
+        <select id="filter" aria-label="Status"><option>All tickets</option><option>Open</option><option>In progress</option><option>Resolved</option><option>Overdue</option></select>
+        <button id="assets">Assets</button></div>
+      <div class="scroll"><table><thead><tr><th>Ticket / requester</th><th>Asset</th><th>Priority</th><th>Status</th><th>Owner</th><th>Resolution SLA</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <p class="empty" id="empty" hidden>No matching tickets. Try a different filter.</p>
+    </section>
+    <footer class="bar"><span id="message" role="status">Sample workspace · Stored only in this browser</span><button id="reset">Reset demo</button></footer>
+  </main>
+  <dialog id="ticket"><form id="editor">
+    <h2 id="heading">New ticket</h2>
+    <label>Subject<input name="subject" required maxlength="100" pattern=".*\S.*"></label>
+    <div class="pair"><label>Requester<input name="requester" required maxlength="50" pattern=".*\S.*"></label><label>Asset<select name="asset"></select></label></div>
+    <div class="pair"><label>Priority<select name="priority"><option>High</option><option>Normal</option><option>Low</option></select></label><label>Owner<input name="owner" maxlength="40" placeholder="Unassigned"></label></div>
+    <label>Status<select name="state"><option>Open</option><option>In progress</option><option>Resolved</option></select></label>
+    <label>Work note or resolution<textarea name="note" maxlength="800" rows="3" placeholder="What happened? What did you check?"></textarea></label>
+    <p id="error" role="alert"></p><div class="bar"><button type="button" data-close>Cancel</button><button class="primary">Save ticket</button></div>
+    <h3>Activity</h3><ol id="history"></ol>
+  </form></dialog>
+  <dialog id="inventory"><h2>Asset register</h2><ul id="register"></ul>
+    <form id="assetForm"><label>Asset ID<input name="code" maxlength="22" required pattern="[A-Za-z0-9_\-]+" placeholder="LT-205"></label>
+    <label>Device / location<input name="description" required maxlength="70" pattern=".*\S.*"></label><p role="alert" id="assetError"></p>
+    <div class="bar"><button type="button" data-close>Close</button><button class="primary">Add asset</button></div></form>
+  </dialog>
+  <script src="app.js"></script>
+</body></html>
