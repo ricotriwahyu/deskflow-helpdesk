@@ -1,5 +1,7 @@
 # Deskflow | IT help desk lab
 
+[![CI](https://github.com/ricotriwahyu/deskflow-helpdesk/actions/workflows/ci.yml/badge.svg)](https://github.com/ricotriwahyu/deskflow-helpdesk/actions/workflows/ci.yml)
+
 An interactive service desk for practicing incident triage. Import TCP outages from [LinkPulse](https://github.com/ricotriwahyu/linkpulse-monitor), prioritize by time to resolution, escalate to a specialist and prepare a shift handover. The entire demo runs locally.
 
 ![Deskflow ticket queue with five fictional incidents, owners and SLA timers](dashboard.png)
